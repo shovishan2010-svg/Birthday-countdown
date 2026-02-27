@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<title>Birthday Countdown</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;600;800&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+
+<style>
+html, body {
+  margin: 0;
+  height: 100%;
+  overflow: hidden;
+  font-family: 'Poppins', sans-serif;
+}
+
+.birthdayimg {
+  background-image: url('https://cdn.pixabay.com/photo/2018/02/23/21/29/roses-frame-3176667_960_720.jpg');
+  background-size: cover;
+  background-position: center;
+  height: 100%;
+  position: relative;
+}
+
+.topleft {
+  position: absolute;
+  top: 14px;
+  left: 16px;
+  font-size: 22px;
+  color: #ffe600;
+  font-weight: 600;
+  letter-spacing: 1px;
+  text-shadow: 2px 2px 4px black;
+}
+
+.bottomleft {
+  position: absolute;
+  bottom: 14px;
+  left: 16px;
+  font-size: 14px;
+  color: #ffe600;
+  letter-spacing: 1px;
+  text-shadow: 1px 1px 3px black;
+}
+
+.middle {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  text-align: center;
+  width: 100%;
+  max-width: 650px;
+  color: white;
+  text-shadow: 2px 2px 6px black;
+}
+
+h1 {
+  font-family: 'Orbitron', sans-serif;
+  font-size: 2.8em;
+  letter-spacing: 2px;
+  margin-bottom: 12px;
+}
+
+hr {
+  width: 55%;
+  border: 1px solid #ffe600;
+  margin-bottom: 30px;
+}
+
+#countdown {
+  display: flex;
+  justify-content: center;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+.time-box {
+  background: rgba(0,0,0,0.65);
+  border: 2px solid #ffe600;
+  border-radius: 14px;
+  padding: 16px 18px;
+  min-width: 95px;
+  box-shadow: 0 0 20px rgba(255,230,0,0.9);
+  animation: pulse 2s infinite;
+}
+
+.time-box span {
+  display: block;
+  font-family: 'Orbitron', sans-serif;
+  font-size: 40px;
+  font-weight: 800;
+  color: #ffe600;
+  text-shadow: 0 0 12px #ffe600;
+}
+
+.time-box small {
+  font-size: 12px;
+  letter-spacing: 2px;
+  color: white;
+  font-weight: 300;
+}
+
+@keyframes pulse {
+  0% { transform: scale(1); box-shadow: 0 0 14px #ffe600; }
+  50% { transform: scale(1.08); box-shadow: 0 0 30px #ffe600; }
+  100% { transform: scale(1); box-shadow: 0 0 14px #ffe600; }
+}
+
+.birthday-message {
+  animation: fadeIn 2s ease-in-out;
+}
+
+.main-text {
+  font-family: 'Orbitron', sans-serif;
+  font-size: 6vw;
+  font-weight: 800;
+  background: linear-gradient(45deg, #ff00cc, #ffe600, #ff0066);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  text-shadow: 0 0 20px rgba(255,0,200,0.7);
+}
+
+.name-text {
+  font-size: 5vw;
+  font-weight: 700;
+  margin-top: 10px;
+  color: #ff66cc;
+  text-shadow: 0 0 15px #ff3399;
+}
+
+.sub-text {
+  margin-top: 15px;
+  font-size: 1.2em;
+  color: white;
+  opacity: 0.9;
+  letter-spacing: 1px;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: scale(0.85); }
+  to { opacity: 1; transform: scale(1); }
+}
+
+.heart-rain {
+  position: fixed;
+  top: -20px;
+  pointer-events: none;
+  z-index: 9999;
+  will-change: transform;
+}
+</style>
+</head>
+
+<body>
+<div class="birthdayimg">
+  <div class="topleft">FOR MY GIRL 💖</div>
+
+  <div class="middle">
+    <h1>READY FOR THE SURPRISE?</h1>
+    <hr>
+
+    <div id="countdown">
+      <div class="time-box"><span id="days">00</span><small>DAYS</small></div>
+      <div class="time-box"><span id="hours">00</span><small>HOURS</small></div>
+      <div class="time-box"><span id="minutes">00</span><small>MIN</small></div>
+      <div class="time-box"><span id="seconds">00</span><small>SEC</small></div>
+    </div>
+  </div>
+
+  <div class="bottomleft">CREATED BY DEVILIUS</div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+
+<script>
+// Countdown
+const countDownDate = new Date("Oct 19, 2026 00:00:00").getTime();
+
+const timer = setInterval(() => {
+  const now = new Date().getTime();
+  const distance = countDownDate - now;
+
+  if(distance >= 0){
+    const days = Math.floor(distance/(1000*60*60*24));
+    const hours = Math.floor((distance%(1000*60*60*24))/(1000*60*60));
+    const minutes = Math.floor((distance%(1000*60*60))/(1000*60));
+    const seconds = Math.floor((distance%(1000*60))/1000);
+
+    document.getElementById("days").textContent = days;
+    document.getElementById("hours").textContent = String(hours).padStart(2,"0");
+    document.getElementById("minutes").textContent = String(minutes).padStart(2,"0");
+    document.getElementById("seconds").textContent = String(seconds).padStart(2,"0");
+  } else {
+    clearInterval(timer);
+    document.getElementById("countdown").innerHTML = `
+      <div class="birthday-message">
+        <div class="main-text">Happy Birthday</div>
+        <div class="name-text">My Queen Laddun 👑💖</div>
+        <div class="sub-text">You make my world brighter every single day ✨</div>
+      </div>
+    `;
+    confetti({ particleCount:220, spread:160, origin:{y:0.6} });
+  }
+},1000);
+
+// Romantic hearts: pink, red, tiny sparkles
+setInterval(()=>{
+  const heart = document.createElement("div");
+  heart.className="heart-rain";
+
+  // Random heart type
+  const rand = Math.random();
+  heart.textContent = rand < 0.7 ? "❤️" : "💖"; // 70% red, 30% pink
+
+  // Random size
+  const size = 12 + Math.random()*20;
+  heart.style.fontSize = size+"px";
+
+  // Random start position
+  heart.style.left = Math.random()*100+"vw";
+  heart.style.opacity = 0.4 + Math.random()*0.6;
+
+  const fallDuration = 4000 + Math.random()*4000;
+  const swayDistance = 10 + Math.random()*20;
+
+  let startTime = null;
+  function animateHeart(time){
+    if(!startTime) startTime = time;
+    const elapsed = time - startTime;
+    const progress = elapsed / fallDuration;
+
+    // Random tiny sparkle hearts
+    if(Math.random() < 0.02) heart.textContent = "✨";
+
+    const sway = Math.sin(progress*Math.PI*2)*swayDistance;
+    heart.style.transform = `translate(${sway}px, ${progress*120}vh) rotate(${progress*360}deg)`;
+
+    if(progress < 1) requestAnimationFrame(animateHeart);
+    else heart.remove();
+  }
+
+  document.body.appendChild(heart);
+  requestAnimationFrame(animateHeart);
+
+}, 250);
+</script>
+</body>
+  </html>
